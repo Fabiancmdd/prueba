@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Protect sensitive directories
+RewriteRule ^config/ - [F,L]
+RewriteRule ^sql/ - [F,L]
+RewriteRule ^includes/ - [F,L]
+
+# Default charset
+AddDefaultCharset UTF-8
