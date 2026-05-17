@@ -7,13 +7,13 @@
  * Copie config/database.example.php a config/database.local.php y edite sus credenciales.
  */
 
-define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
-define('DB_NAME', getenv('DB_NAME') ?: 'sistema_participacion');
-define('DB_USER', getenv('DB_USER') ?: 'root');
-define('DB_PASS', getenv('DB_PASS') ?: '');
-define('DB_CHARSET', 'utf8mb4');
+$dbHost    = getenv('DB_HOST') ?: 'localhost';
+$dbName    = getenv('DB_NAME') ?: 'sistema_participacion';
+$dbUser    = getenv('DB_USER') ?: 'root';
+$dbPass    = getenv('DB_PASS') ?: '';
+$dbCharset = 'utf8mb4';
 
-// Cargar configuración local si existe (sobrescribe las constantes anteriores)
+// Cargar configuración local si existe (sobrescribe las variables anteriores)
 if (file_exists(__DIR__ . '/database.local.php')) {
     require_once __DIR__ . '/database.local.php';
 }
@@ -23,17 +23,19 @@ if (file_exists(__DIR__ . '/database.local.php')) {
  */
 function getConnection(): PDO
 {
+    global $dbHost, $dbName, $dbUser, $dbPass, $dbCharset;
+
     static $pdo = null;
 
     if ($pdo === null) {
         try {
-            $dsn = "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=" . DB_CHARSET;
+            $dsn = "mysql:host={$dbHost};dbname={$dbName};charset={$dbCharset}";
             $options = [
                 PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE  => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES    => false,
             ];
-            $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
+            $pdo = new PDO($dsn, $dbUser, $dbPass, $options);
         } catch (PDOException $e) {
             http_response_code(500);
             die(json_encode(['error' => 'Error de conexión a la base de datos: ' . $e->getMessage()]));

@@ -6,7 +6,7 @@
  * IMPORTANTE: database.local.php está en .gitignore y NO se sube al repositorio.
  */
 
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'sistema_participacion');
-define('DB_USER', 'tu_usuario');
-define('DB_PASS', 'tu_contraseña');
+$dbHost = 'localhost';
+$dbName = 'sistema_participacion';
+$dbUser = 'tu_usuario';
+$dbPass = 'tu_contraseña';
